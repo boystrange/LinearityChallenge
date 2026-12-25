@@ -7,7 +7,7 @@ open import Data.Product using (_,_)
 open import Data.Nat using (ℕ; suc; _+_)
 import Data.Nat.Properties as Nat using (+-comm; +-assoc)
 open import Data.List.Base using ([]; _∷_; [_])
-open import Relation.Binary.PropositionalEquality as Eq using (_≡_; refl; cong₂)
+open import Relation.Binary.PropositionalEquality as Eq using (_≡_; refl)
 
 open import Type.Base
 open import Type.Equivalence
@@ -94,22 +94,3 @@ data _⊒_ {n Σ Γ} : ∀{μ ν} → Proc {n} Σ μ Γ → Proc Σ ν Γ → Se
   s-cong  : ∀{Γ₁ Γ₂ A A' μ μ' ν ν'} {P : Proc Σ μ (A ∷ Γ₁)} {Q : Proc Σ ν (A ∷ Γ₁)} {P′ : Proc Σ μ' (A' ∷ Γ₂)} {Q′ : Proc Σ ν' (A' ∷ Γ₂)}
             (eq : dual A ≈ A') (p : Γ ≃ Γ₁ + Γ₂) →
             P ⊒ Q → P′ ⊒ Q′ → cut eq (P ⟨ p ⟩ P′) ⊒ cut eq (Q ⟨ p ⟩ Q′)
-
-⊒size : ∀{n Σ μ ν Γ} {P : Proc {n} Σ μ Γ} {Q : Proc Σ ν Γ} → P ⊒ Q → ν ≡ μ
-⊒size (s-comm {μ = μ} {ν} eq p) = Nat.+-comm ν μ
-⊒size (s-link eq p) = refl
-⊒size (s-fail eq p q) = refl
-⊒size (s-wait eq p q) = refl
-⊒size (s-case eq p q) = refl
-⊒size (s-select-l eq p q) = refl
-⊒size (s-select-r eq p q) = refl
-⊒size (s-join eq p q) = refl
-⊒size (s-fork-l {μ = μ} {ν} {ω} eq p q r)
-  rewrite Nat.+-assoc μ ν ω | Nat.+-comm ν ω | Eq.sym (Nat.+-assoc μ ω ν) = refl
-⊒size (s-fork-r {μ = μ} {ν} {ω} eq p q r) rewrite Nat.+-assoc μ ν ω = refl
-⊒size (s-put {μ = μ} {ν} {ω} eq p q)
-  rewrite Nat.+-assoc μ ν ω | Nat.+-comm ν ω | Eq.sym (Nat.+-assoc μ ω ν) = refl
-⊒size (s-get eq eq' p q) = refl
-⊒size s-refl = refl
-⊒size (s-tran pc pc') rewrite ⊒size pc' = ⊒size pc
-⊒size (s-cong eq p pc pc') = cong₂ _+_ (⊒size pc) (⊒size pc')
