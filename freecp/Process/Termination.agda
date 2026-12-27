@@ -114,6 +114,3 @@ strong-termination {n} {Σ} ℙ P = aux P (≺-wellFounded (measure P))
   where
     aux : ∀{μ Γ} (P : Proc {n} Σ μ Γ) → Acc _≺_ (measure P) → Terminating ℙ P
     aux P (acc rs) nter = aux (NonTerminating.Q nter) (rs (↝measure (NonTerminating.red nter))) (NonTerminating.nt nter)
-
-
-
